@@ -1,0 +1,26 @@
+@startuml
+scale 2
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam monochrome false
+skinparam usecaseBackgroundColor #EDF5EF
+skinparam usecaseBorderColor #285745
+left to right direction
+actor "Пользователь" as User
+rectangle "Футбол" {
+  usecase "Выбрать поле и стратегии" as Setup
+  usecase "Выполнить один шаг" as Step
+  usecase "Запустить или остановить\nавторежим" as Auto
+  usecase "Сбросить счёт и позиции" as Reset
+  usecase "Сравнить стратегии" as Compare
+  usecase "Показать таблицу результатов" as Results
+}
+User --> Setup
+User --> Step
+User --> Auto
+User --> Reset
+User --> Compare
+Compare ..> Results : <<include>>
+@enduml

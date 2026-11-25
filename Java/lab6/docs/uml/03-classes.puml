@@ -1,0 +1,46 @@
+@startuml
+scale 2
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EDF5EF
+skinparam classBorderColor #285745
+hide empty members
+class Main
+class FootballWindow {
+  -scoreA : int
+  -scoreB : int
+  -steps : int
+  -advance()
+  -compare()
+}
+class Football {
+  -positions : int[]
+  -ball : int
+  +state(team) : int
+  +play(actionA, actionB) : int
+  +reset()
+}
+class Learning {
+  {static} train(teams) : Policies
+  {static} compare(teams, policies) : Result[]
+}
+interface Strategy {
+  +choose(state, random) : int
+}
+class QLearning
+class MinimaxQ
+class Minimax {
+  {static} solve(values) : Solution
+}
+Main -down-> FootballWindow : запускает
+FootballWindow *-down- Football : поле
+FootballWindow ..> Learning : обучение и проверка
+Learning ..> Football : симуляция
+Learning ..> Strategy : использует
+Strategy <|.. QLearning
+Strategy <|.. MinimaxQ
+MinimaxQ ..> Minimax : решает матрицу
+@enduml

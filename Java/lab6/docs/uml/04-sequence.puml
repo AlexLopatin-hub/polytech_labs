@@ -1,0 +1,28 @@
+@startuml
+scale 2
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam ParticipantBackgroundColor #EDF5EF
+skinparam ParticipantBorderColor #285745
+actor "Пользователь" as User
+participant "FootballWindow" as Window
+participant "Strategy A" as A
+participant "Strategy B" as B
+participant "Football" as Field
+User -> Window : «Шаг»
+Window -> Field : state(0), state(1)
+Field --> Window : состояния команд
+Window -> A : choose(состояние A)
+A --> Window : действие A
+Window -> B : choose(состояние B)
+B --> Window : действие B
+Window -> Field : play(действие A, действие B)
+Field -> Field : перемешать игроков\nи выполнить действия
+Field --> Window : результат шага
+opt Забит гол
+  Window -> Window : увеличить счёт команды
+  Window -> Field : reset()
+end
+Window -> Window : refresh()
+@enduml

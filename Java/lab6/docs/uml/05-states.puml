@@ -1,0 +1,20 @@
+@startuml
+scale 2
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam stateBackgroundColor #EDF5EF
+skinparam stateBorderColor #285745
+state "Розыгрыш" as Playing
+state "Победа A" as A
+state "Победа B" as B
+state "Ничья" as Draw
+[*] --> Playing : старт
+Playing --> A : гол команды A
+Playing --> B : гол команды B
+Playing --> Draw : шаг без гола,\nвероятность 0,1
+A --> [*]
+B --> [*]
+Draw --> [*]
+@enduml

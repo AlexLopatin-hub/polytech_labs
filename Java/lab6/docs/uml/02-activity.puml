@@ -1,0 +1,22 @@
+@startuml
+scale 2
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF5EF
+skinparam activityBorderColor #285745
+start
+:Выбрать действия команд;
+:Перемешать порядок игроков;
+while (Есть действия?) is (да)
+  :Выполнить действие игрока;
+  if (Гол?) then (да)
+    :Начислить очко;
+    :Вернуть игроков на старт;\nназначить владельца мяча случайно;
+    :Обновить поле и счёт;
+    stop
+  endif
+endwhile (нет)
+:Обновить поле;
+stop
+@enduml

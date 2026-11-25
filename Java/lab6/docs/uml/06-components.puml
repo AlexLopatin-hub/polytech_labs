@@ -1,0 +1,20 @@
+@startuml
+scale 2
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam componentBackgroundColor #EDF5EF
+skinparam componentBorderColor #285745
+component "Интерфейс Swing\nMain, FootballWindow" as UI
+component "Обучение и оценка\nLearning" as Learning
+component "Правила футбола\nFootball" as Game
+component "Матрица игры\nMinimax" as Solver
+component "Java SE 21\nSwing, AWT, Collections" as JDK
+UI -down..> Learning : обучение и проверка
+UI -down..> Game : шаг и отрисовка
+Learning -right..> Game : симуляция
+Learning -down..> Solver : расчёт смеси MR
+UI ..> JDK : компоненты окна
+@enduml
