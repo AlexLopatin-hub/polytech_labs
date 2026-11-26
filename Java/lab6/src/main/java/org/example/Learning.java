@@ -138,7 +138,7 @@ final class Learning {
     }
 
     static Policies train(boolean teams) {
-        Random random = new Random(24);
+        Random random = new Random();
         Football field = new Football(teams, random);
         int actions = field.actions;
         QLearning qr = new QLearning(actions);
@@ -181,7 +181,7 @@ final class Learning {
     }
 
     private static Result evaluate(boolean teams, String name, Strategy left, Strategy right) {
-        Random random = new Random(120);
+        Random random = new Random();
         Football field = new Football(teams, random);
         field.reset();
         int wins = 0;
