@@ -1,0 +1,73 @@
+@startuml
+
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam ArrowColor #36585C
+skinparam BackgroundColor transparent
+skinparam usecaseBackgroundColor #E7EEEB
+skinparam activityBackgroundColor #E7EEEB
+skinparam classBackgroundColor #E7EEEB
+skinparam stateBackgroundColor #E7EEEB
+skinparam componentBackgroundColor #E7EEEB
+skinparam participantBackgroundColor #E7EEEB
+skinparam defaultFontColor #17343C
+skinparam dpi 160
+top to bottom direction
+hide circle
+skinparam classAttributeIconSize 0
+class Main {
+  + main(args)
+}
+class SimulationPanel {
+  - timer: Timer
+  - createField()
+  - advance()
+  - refresh()
+}
+class GridPanel {
+  # paintComponent(graphics)
+}
+class Agent {
+  - position: int
+  - policy: Direction[]
+  - utilities: double[]
+  - path: List<Integer>
+  + chooseDirection(state): Direction
+  + step(random)
+  + reset()
+  - findPolicy()
+  - initializePolicy()
+  - evaluatePolicy()
+  - improvePolicy(): boolean
+}
+class Environment {
+  - rows: int
+  - columns: int
+  - walls: boolean[]
+  + Environment(rows, columns, random)
+  + isWall(state): boolean
+  + isTerminal(state): boolean
+  + reward(state): double
+  + move(state, direction, random): int
+  + expectedUtility(state, direction, utilities): double
+}
+enum Direction {
+  UP
+  RIGHT
+  DOWN
+  LEFT
+  + left(): Direction
+  + right(): Direction
+  + opposite(): Direction
+}
+Main .right.> SimulationPanel
+SimulationPanel *-down- GridPanel
+SimulationPanel *-down- Agent
+SimulationPanel *-- Environment
+GridPanel -left-> Agent : читает
+GridPanel ..> Environment : отображает
+Agent -down-> Environment : использует
+Agent --> Direction : хранит стратегию
+Environment .right.> Direction
+@enduml

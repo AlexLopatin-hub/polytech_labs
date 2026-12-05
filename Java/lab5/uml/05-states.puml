@@ -1,0 +1,31 @@
+@startuml
+
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam ArrowColor #36585C
+skinparam BackgroundColor transparent
+skinparam usecaseBackgroundColor #E7EEEB
+skinparam activityBackgroundColor #E7EEEB
+skinparam classBackgroundColor #E7EEEB
+skinparam stateBackgroundColor #E7EEEB
+skinparam componentBackgroundColor #E7EEEB
+skinparam participantBackgroundColor #E7EEEB
+skinparam defaultFontColor #17343C
+skinparam dpi 160
+top to bottom direction
+state "Ручной режим" as Manual
+state "Автоматический режим" as Auto
+state "Попытка завершена" as Done
+[*] --> Manual : открытие окна
+Manual : шаг [обычная клетка] / переместить агента
+Manual : сброс / вернуть агента на старт
+Manual : новое поле / сгенерировать среду
+Manual --> Auto : пуск
+Auto --> Manual : пауза
+Auto --> Manual : сброс, новое поле
+Auto : таймер [обычная клетка] / переместить агента
+Manual --> Done : шаг [терминал]
+Auto --> Done : таймер [терминал] / остановить таймер
+Done --> Manual : сброс, новое поле
+@enduml

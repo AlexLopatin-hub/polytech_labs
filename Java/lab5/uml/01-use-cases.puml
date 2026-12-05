@@ -1,0 +1,30 @@
+@startuml
+
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam ArrowColor #36585C
+skinparam BackgroundColor transparent
+skinparam usecaseBackgroundColor #E7EEEB
+skinparam activityBackgroundColor #E7EEEB
+skinparam classBackgroundColor #E7EEEB
+skinparam stateBackgroundColor #E7EEEB
+skinparam componentBackgroundColor #E7EEEB
+skinparam participantBackgroundColor #E7EEEB
+skinparam defaultFontColor #17343C
+skinparam dpi 160
+left to right direction
+actor "Пользователь" as User
+rectangle "Стохастическое окружение" {
+  usecase "Задать размер и\nсоздать поле" as Generate
+  usecase "Просмотреть поле,\nстрелки и полезности" as View
+  usecase "Выполнить один шаг" as Step
+  usecase "Запустить или приостановить\nавтоматический режим" as Auto
+  usecase "Сбросить попытку" as Reset
+}
+User -- Generate
+User -- View
+User -- Step
+User -- Auto
+User -- Reset
+@enduml

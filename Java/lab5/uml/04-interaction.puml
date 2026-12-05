@@ -1,0 +1,36 @@
+@startuml
+
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam ArrowColor #36585C
+skinparam BackgroundColor transparent
+skinparam usecaseBackgroundColor #E7EEEB
+skinparam activityBackgroundColor #E7EEEB
+skinparam classBackgroundColor #E7EEEB
+skinparam stateBackgroundColor #E7EEEB
+skinparam componentBackgroundColor #E7EEEB
+skinparam participantBackgroundColor #E7EEEB
+skinparam defaultFontColor #17343C
+skinparam dpi 160
+hide footbox
+actor "Пользователь" as User
+participant "SimulationPanel" as UI
+participant "Agent" as Agent
+participant "Environment" as Env
+participant "GridPanel" as Grid
+User -> UI : «Шаг»
+UI -> Agent : chooseDirection(position)
+Agent --> UI : намерение
+UI -> Agent : step(random)
+Agent -> Env : move(position, direction, random)
+Env --> Agent : следующая клетка
+Agent -> Env : reward(клетка)
+Env --> Agent : награда
+Agent -> Agent : сохранить позицию и награду
+UI -> Agent : finished()
+Agent --> UI : достигнут ли терминал
+UI -> Grid : repaint()
+Grid -> Agent : path(), position()
+Agent --> Grid : маршрут и позиция
+@enduml

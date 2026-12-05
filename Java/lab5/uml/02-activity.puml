@@ -1,0 +1,30 @@
+@startuml
+
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 21
+skinparam shadowing false
+skinparam ArrowColor #36585C
+skinparam BackgroundColor transparent
+skinparam usecaseBackgroundColor #E7EEEB
+skinparam activityBackgroundColor #E7EEEB
+skinparam classBackgroundColor #E7EEEB
+skinparam stateBackgroundColor #E7EEEB
+skinparam componentBackgroundColor #E7EEEB
+skinparam participantBackgroundColor #E7EEEB
+skinparam defaultFontColor #17343C
+skinparam dpi 160
+start
+:По заданным размерам создать поле\nс проверкой достижимости терминалов;
+:Построить начальную стратегию\nпо расстояниям до терминалов;
+repeat
+  :Оценить полезности клеток\nдля текущей стратегии;
+  :Для каждой клетки выбрать действие\nс наибольшей ожидаемой полезностью;
+repeat while (Стратегия изменилась?) is (да) not (нет)
+:Разместить агента на старте;
+while (Терминал ещё не достигнут?) is (да)
+  :По команде шага выбрать действие\nи разыграть направление 0.8 / 0.1 / 0.1;
+  :Обновить позицию, награду и маршрут;
+endwhile (нет)
+:Вывести результат и остановить таймер;
+stop
+@enduml

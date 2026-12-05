@@ -1,0 +1,28 @@
+@startuml
+
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam ArrowColor #36585C
+skinparam BackgroundColor transparent
+skinparam usecaseBackgroundColor #E7EEEB
+skinparam activityBackgroundColor #E7EEEB
+skinparam classBackgroundColor #E7EEEB
+skinparam stateBackgroundColor #E7EEEB
+skinparam componentBackgroundColor #E7EEEB
+skinparam participantBackgroundColor #E7EEEB
+skinparam defaultFontColor #17343C
+skinparam dpi 160
+left to right direction
+skinparam componentStyle uml2
+package "Приложение Java" {
+  component "Запуск\nMain" as Entry
+  component "Интерфейс\nSimulationPanel, GridPanel" as UI
+  component "Агент\nAgent" as Agent
+  component "Генерация поля и переходы\nEnvironment, Direction" as Env
+}
+Entry ..> UI
+UI ..> Agent
+UI ..> Env
+Agent ..> Env
+@enduml
