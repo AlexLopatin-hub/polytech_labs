@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor Пользователь as U
+rectangle "Моделирование LBF" {
+(Задать поле и уровни) as A
+(Выбрать метод поиска) as B
+(Запустить или приостановить) as C
+(Выполнить один шаг) as D
+(Посмотреть награды) as E
+}
+U -- A
+U -- B
+U -- C
+U -- D
+U -- E
+@enduml

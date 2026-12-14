@@ -1,0 +1,15 @@
+@startuml
+[Окно управления\nMain] as M
+[Отрисовка поля\nBoard] as B
+[Среда LBF\nSimulation] as S
+[Поиск\nAgent] as A
+[Предмет\nItem] as I
+[Java Swing / AWT] as J
+M --> B : обновляет
+M --> S : запускает шаг
+B ..> S : читает поле
+S --> A : выбирает ход
+S --> I : проверяет уровень
+B ..> J
+M ..> J
+@enduml

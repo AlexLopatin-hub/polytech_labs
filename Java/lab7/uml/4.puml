@@ -1,0 +1,22 @@
+@startuml
+actor Пользователь as U
+participant Main
+participant Simulation as S
+participant Agent as A
+participant Board as B
+U -> Main : Шаг
+Main -> S : step()
+S -> S : coordinate()
+alt Нет цели
+S -> A : explore()
+A --> S : клетка
+else Цель рядом
+S -> S : collect()
+S -> A : начислить долю при успехе
+else Цель далеко
+S -> S : approach()
+end
+S --> Main : шаг завершён
+Main -> Main : refresh()
+Main -> B : repaint()
+@enduml

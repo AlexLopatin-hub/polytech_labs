@@ -1,0 +1,36 @@
+@startuml
+class Main {
+  - timer : Timer
+  ~ reset()
+  ~ advance()
+  - refresh()
+}
+class Board {
+  ~ model : Simulation
+  # paintComponent(g)
+}
+class Simulation {
+  ~ vision, signal : int
+  ~ steps, total : int
+  ~ step()
+  - coordinate()
+  - approach(a, blocked)
+  - collect(item, group)
+}
+class Agent {
+  ~ level : int
+  ~ position : Point
+  ~ reward : double
+  ~ explore(moves, method, random)
+}
+class Item <<record>> {
+  position : Point
+  level : int
+}
+Main *-right- Board
+Board --> Simulation
+Main ..> Simulation : создаёт
+Simulation "1" *-- "1..4" Agent
+Simulation "1" *-- "0..*" Item
+Agent -right-> "0..1" Item : цель
+@enduml

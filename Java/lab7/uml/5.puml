@@ -1,0 +1,16 @@
+@startuml
+state "Готовность" as Ready
+state "Выполнение" as Run
+state "Пауза" as Pause
+state "Завершение" as Done
+[*] --> Ready
+Ready --> Run : Старт
+Ready --> Pause : Шаг
+Run --> Pause : Пауза
+Pause --> Run : Старт
+Pause --> Pause : Шаг
+Run --> Done : нет предметов
+Pause --> Done : нет предметов
+Done --> Ready : Создать поле
+Done --> [*] : закрытие окна
+@enduml
